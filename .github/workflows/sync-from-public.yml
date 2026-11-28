@@ -23,11 +23,14 @@ jobs:
     if: github.repository == 'Deliverome-Project/deliverome-blog-drafts'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v7
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
       - name: Merge public main
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           fix="From a local drafts checkout run: git pull upstream main && git push"
           git config user.name "github-actions[bot]"
@@ -54,4 +57,6 @@ jobs:
             echo "::error::Public main changed .github/workflows/, which the Actions token may not push. $fix"
             exit 1
           fi
-          git push origin HEAD:main
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            push origin HEAD:main

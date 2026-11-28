@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   guard:
-    uses: Deliverome-Project/.github/.github/workflows/dependency-guard.yml@69e2920b028988cf821403c9cda01fb60444d4b7 # v1
+    uses: Deliverome-Project/.github/.github/workflows/dependency-guard.yml@v1
